@@ -9,6 +9,7 @@ const VALID_PRODUCT_LABELS = [
   "Giving",
   "Groups",
   "Home",
+  "MCP",
   "People",
   "Publishing",
   "Registrations",
@@ -35,6 +36,7 @@ Valid product labels: ${VALID_PRODUCT_LABELS.join(", ")}
 Rules:
 - Return EXACTLY one product label from the list above, matching the exact casing and punctuation.
 - Base your decision on the issue title, body, mentioned API endpoints, and context clues.
+- If the issue is about the Planning Center MCP server or connector itself (e.g. asking for the connector to expose more data or actions, or reporting that a connector tool fails), return "MCP" — even when it names another product such as Services. Do NOT return "MCP" just because the author used an AI assistant to write code against the API.
 - If the issue clearly relates to one product, return that product.
 - If the issue is about general API usage, authentication (OAuth, tokens), or you cannot confidently determine a single product, return "UNKNOWN".
 - Do NOT guess if you are unsure. Return "UNKNOWN" instead.
